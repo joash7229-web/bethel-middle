@@ -1,0 +1,121 @@
+{
+ "deptName": "벧엘교회 중등부",
+ "hiddenTabs": [],
+ "classes": [
+  {
+   "id": "cls_g3_1",
+   "grade": "3학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "",
+   "teacherPhone": ""
+  },
+  {
+   "id": "cls_g2_1",
+   "grade": "2학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "",
+   "teacherPhone": ""
+  },
+  {
+   "id": "cls_fr_1",
+   "grade": "1학년",
+   "code": "1반",
+   "name": "1반",
+   "teacher": "",
+   "teacherPhone": ""
+  }
+ ],
+ "students": [],
+ "attendance": {},
+ "visitations": [],
+ "teacherVisitations": [],
+ "events": [],
+ "announcements": [],
+ "notice": null,
+ "teachers": [
+  {
+   "id": "tch_ksd_0001",
+   "name": "강신덕 부장님",
+   "role": "부장",
+   "roles": [
+    "부장"
+   ],
+   "classId": "",
+   "phone": "010-9140-5255",
+   "birth": "",
+   "memo": "",
+   "isAdmin": true
+  },
+  {
+   "id": "tch_mxoogywj_wh5r",
+   "name": "이병문 목사님",
+   "role": "목사",
+   "roles": [
+    "목사"
+   ],
+   "classId": "",
+   "phone": "010-7791-8806",
+   "birth": "",
+   "memo": "",
+   "isAdmin": true
+  },
+  {
+   "id": "tch_hbh_0001",
+   "name": "한범희 전도사님",
+   "role": "전도사",
+   "roles": [
+    "전도사"
+   ],
+   "classId": "",
+   "phone": "010-4166-2172",
+   "birth": "",
+   "memo": "",
+   "isAdmin": true
+  }
+ ],
+ "teacherAttendance": {},
+ "meetings": [],
+ "offerings": [],
+ "evangelism": [],
+ "bulletins": [],
+ "ledger": [],
+ "duty": [],
+ "budgets": {},
+ "budgetPlans": {},
+ "carryovers": {},
+ "reportNotes": {},
+ "polls": [],
+ "classNotes": [],
+ "tabOrder": [
+  "attendance",
+  "pastor",
+  "visitation",
+  "students",
+  "sms",
+  "events",
+  "bulletins",
+  "officers",
+  "chat",
+  "teachers",
+  "meetings",
+  "announcements",
+  "offerings",
+  "ledger",
+  "duty",
+  "report",
+  "export"
+ ],
+ "mediaGallery": [],
+ "instaProfile": "",
+ "cafeUrl": "",
+ "prayerRequests": [],
+ "lastTeacherName": "",
+ "settings": {
+  "requireDeviceApproval": false,
+  "restrictAdminMode": false,
+  "hiddenTabs": [],
+  "customTabs": []
+ }
+}
