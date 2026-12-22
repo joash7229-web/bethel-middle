@@ -2793,7 +2793,11 @@ body.large-font .ct-form .input,body.large-font .ct-form .select{font-size:17px}
 .tm-summary.on{background:#fff5f4;border-color:#f0aaa2;color:#b42318}
 .tm-reset{width:100%;min-height:52px;font-size:15px;font-weight:900;margin-top:8px}
 .tm-reset:disabled{opacity:.5}
-.tm-dept-btn{width:100%;min-height:44px;margin-top:7px}
+.tm-dept-btn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;width:100%;min-height:64px;margin:14px 0 2px;padding:12px 16px;border:0;border-radius:12px;background:linear-gradient(135deg,#0b2a5b 0%,#164194 58%,#1e5bc6 100%);color:#ffffff;cursor:pointer;text-align:center;box-shadow:0 8px 18px -8px rgba(22,65,148,.8),inset 0 1px 0 rgba(255,255,255,.18);transition:transform .08s,filter .15s,box-shadow .15s}
+.tm-dept-btn:active{transform:scale(.98);filter:brightness(.95)}
+@media (hover:hover){.tm-dept-btn:hover{filter:brightness(1.07);box-shadow:0 10px 22px -8px rgba(22,65,148,.9),inset 0 1px 0 rgba(255,255,255,.22)}}
+.tm-dept-btn .tm-dept-main{display:block;font-size:16px;font-weight:900;letter-spacing:-.02em;line-height:1.3;color:#ffffff}
+.tm-dept-btn .tm-dept-sub{display:inline-flex;align-items:center;justify-content:center;gap:3px;padding:2px 10px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12.5px;font-weight:800;line-height:1.4;color:#e3eeff;letter-spacing:-.01em}
 body.large-font .tm-row{min-height:66px}
 body.large-font .tm-row .tm-name{font-size:18px}
 body.large-font .tm-row .tm-desc{font-size:13px}
@@ -5521,6 +5525,68 @@ body.large-font.admin-mode .tabs-inner .tab,
 body.large-font.admin-mode .tabs-inner .tab.tab-core,
 body.large-font.admin-mode .tabs-inner .tab.tab-admin{min-height:40px !important;height:40px !important;font-size:13.5px !important;padding:5px 10px !important}
 body.large-font.admin-mode .tabs-inner .tab .ic{font-size:16px !important}
+
+/* ===== 2026-12-23 탭 글씨 키우기 — 슬림한 탭 모양은 그대로, 탭 안 글씨를 꽉 차고 조화롭게 =====
+   (흥국 님 "글씨는 더 크게 탭 안에 조화롭게 변경")
+   1) 교사모드 상단 탭 · 관리자모드 큰 묶음 탭 : 15px 굵게(큰 글씨 16px) · 높이 45~46px · 이모지·좌우 여백 축소
+   2) 관리자모드 작은 세부 탭 칩 : 14px 굵게(큰 글씨 15px) · 높이 38~40px */
+html body.simple-mode .tabs-inner .tab,
+html body.simple-mode .tabs-inner #nav-tab-attendance,
+html body.simple-mode .tabs-inner #nav-tab-visitation,
+html body.simple-mode .tabs-inner #nav-tab-students,
+html body.simple-mode .tabs-inner #nav-tab-chat,
+html body.simple-mode .tabs-inner #nav-tab-pastor,
+html body.simple-mode .tabs-inner .tab.tab-custom{flex:1 1 auto !important;min-height:45px !important;height:45px !important;padding:4px 3px !important;gap:2px !important;font-size:15px !important;font-weight:800 !important;letter-spacing:-.055em !important}
+html body.simple-mode .tabs-inner .tab .ic,
+html body.simple-mode .tabs-inner #nav-tab-attendance .ic,
+html body.simple-mode .tabs-inner #nav-tab-visitation .ic,
+html body.simple-mode .tabs-inner #nav-tab-students .ic,
+html body.simple-mode .tabs-inner #nav-tab-chat .ic,
+html body.simple-mode .tabs-inner #nav-tab-pastor .ic{font-size:13px !important;line-height:1 !important}
+html body.simple-mode .tabs-inner .tab .tab-simple-label{font-size:1em !important;letter-spacing:inherit !important}
+html body.simple-mode .tabs-inner .tab .tab-badge{min-width:17px !important;height:17px !important;font-size:10.5px !important;line-height:17px !important;padding:0 4px !important}
+html body.large-font.simple-mode .tabs-inner .tab,
+html body.large-font.simple-mode .tabs-inner #nav-tab-attendance,
+html body.large-font.simple-mode .tabs-inner #nav-tab-visitation,
+html body.large-font.simple-mode .tabs-inner #nav-tab-students,
+html body.large-font.simple-mode .tabs-inner #nav-tab-chat,
+html body.large-font.simple-mode .tabs-inner #nav-tab-pastor,
+html body.large-font.simple-mode .tabs-inner .tab.tab-custom{min-height:46px !important;height:46px !important;font-size:16px !important;padding:4px 2px !important;gap:2px !important}
+html body.large-font.simple-mode .tabs-inner .tab .ic,
+html body.large-font.simple-mode .tabs-inner #nav-tab-attendance .ic,
+html body.large-font.simple-mode .tabs-inner #nav-tab-visitation .ic,
+html body.large-font.simple-mode .tabs-inner #nav-tab-students .ic,
+html body.large-font.simple-mode .tabs-inner #nav-tab-chat .ic,
+html body.large-font.simple-mode .tabs-inner #nav-tab-pastor .ic{font-size:14px !important}
+
+html body.admin-mode .admin-groups{gap:4px !important;padding:4px 5px 0 !important}
+html body.admin-mode .admin-groups .agrp-btn{flex:1 1 auto !important;min-height:45px !important;height:45px !important;gap:2px !important;padding:3px 2px !important;font-size:15px !important;font-weight:800 !important;letter-spacing:-.055em !important}
+html body.admin-mode .agrp-btn .agrp-ic{font-size:12px !important}
+html body.large-font.admin-mode .admin-groups .agrp-btn{min-height:46px !important;height:46px !important;font-size:16px !important;padding:3px 2px !important}
+html body.large-font.admin-mode .agrp-btn .agrp-ic{font-size:13px !important}
+@media (max-width:380px){
+  html body.large-font.admin-mode .admin-groups .agrp-btn{font-size:15px !important}
+  html body.large-font.admin-mode .agrp-btn .agrp-ic{font-size:12px !important}
+}
+
+html body.admin-mode .tabs-inner .tab,
+html body.admin-mode .tabs-inner .tab.tab-core,
+html body.admin-mode .tabs-inner .tab.tab-admin,
+html body.admin-mode #nav-tab-chat,
+html body.admin-mode .tabs-inner .tab.tab-custom{min-height:38px !important;height:38px !important;padding:4px 9px !important;gap:4px !important;font-size:14px !important;font-weight:800 !important;letter-spacing:-.035em !important}
+html body.admin-mode .tabs-inner .tab .ic,
+html body.admin-mode #nav-tab-chat .ic{font-size:14px !important}
+html body.admin-mode .tabs-inner .tab .tab-badge{min-width:17px !important;height:17px !important;font-size:10.5px !important;line-height:17px !important;padding:0 4px !important}
+html body.admin-mode .tabs-inner .subtab-action{min-height:38px !important;height:38px !important;font-size:14px !important;font-weight:800 !important;padding:4px 10px !important;gap:4px !important;letter-spacing:-.035em !important}
+html body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:38px !important;height:38px !important;font-size:14px !important;padding:4px 10px !important}
+html body.large-font.admin-mode .tabs-inner .tab,
+html body.large-font.admin-mode .tabs-inner .tab.tab-core,
+html body.large-font.admin-mode .tabs-inner .tab.tab-admin,
+html body.large-font.admin-mode #nav-tab-chat,
+html body.large-font.admin-mode .tabs-inner .tab.tab-custom{min-height:40px !important;height:40px !important;font-size:15px !important;padding:4px 9px !important}
+html body.large-font.admin-mode .tabs-inner .tab .ic{font-size:15px !important}
+html body.large-font.admin-mode .tabs-inner .subtab-action{min-height:40px !important;height:40px !important;font-size:15px !important;padding:4px 10px !important}
+html body.large-font.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:40px !important;height:40px !important;font-size:15px !important}
 </style>
 </head>
 <body>
@@ -7557,7 +7623,7 @@ body.large-font.admin-mode .tabs-inner .tab .ic{font-size:16px !important}
       <div class="tm-sub">🗂️ 내가 등록한 탭 <span>숨김 ↔ 복원 · 삭제(확인 후)</span></div>
       <div id="tabmanage-custom-list" class="tm-list"></div>
 
-      <button type="button" class="btn btn-outline btn-sm tm-dept-btn" onclick="openDeptSettings()">🎛️ 세부 메뉴·탭 순서 관리 (부서 설정)</button>
+      <button type="button" class="tm-dept-btn" onclick="openDeptSettings()"><span class="tm-dept-main">🎛️ 세부 메뉴·탭 순서 관리 (부서 설정)</span><span class="tm-dept-sub">메뉴 순서·표시 한 번에 바꾸기 ›</span></button>
     </div>
   </section>
 
