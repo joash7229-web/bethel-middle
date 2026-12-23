@@ -7608,7 +7608,7 @@ body.large-font .nh-hidden-note{font-size:14px}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">초기 상태(3개 반 · 학생 0명)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:00</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:20</p>
       </div>
 
     </div>
@@ -9986,6 +9986,7 @@ const SETTINGS_TAB_ITEMS = [
   { key: 'visitation', group: 'teacher', ic: '🙏', name: '심방', desc: '교사모드 탭 · 학생 심방 기록', locked: true, lockedMsg: '📌 출석·심방·신상은 이 앱의 사용 목적이라 항상 보입니다.' },
   { key: 'students', group: 'teacher', ic: '🧑', name: '신상·심방', desc: '교사모드 탭 · 학생 개인신상 카드', locked: true, lockedMsg: '📌 출석·심방·신상은 이 앱의 사용 목적이라 항상 보입니다.' },
   { key: 'pastor', group: 'teacher', ic: '⛪', name: '한번에 보기', desc: '교사모드 탭 · 전체 현황·교사 빠른 실행' },
+  { key: 'attchat', group: 'teacher', ic: '💬', name: '전체 교사 방', desc: '출석 화면 위 💬 전체 교사 방 (대화 열기) 바 표시' },
   { key: 'grp:overview', group: 'admin', ic: '⛪', name: '한눈에', desc: '관리자모드 묶음 · 빠른 실행·생일' },
   { key: 'grp:attend', group: 'admin', ic: '📋', name: '출석·명단', desc: '관리자모드 묶음 · 출석·심방·신상·문자·임원' },
   { key: 'grp:finance', group: 'admin', ic: '💛', name: '재정·보고', desc: '관리자모드 묶음 · 헌금·회계·총무 보고서' },
@@ -10116,7 +10117,8 @@ const ADMIN_GROUPS = [
     acts: [{ id: 'stats', label: '📊 출석 통계', onclick: 'openStatsModal()', title: '출석 통계 — 이번 달·최근 3개월·연간 출석률과 개근자' }] },
   { id: 'ministry', label: '사역', ic: '📅', tabs: ['events', 'bulletins', 'duty', 'meetings', 'announcements'], acts: [] },
   { id: 'manage', label: '관리·설정', ic: '⚙️', tabs: ['teachers', 'export', 'tabmanage'],
-    acts: [{ id: 'bulkhub', label: '🧰 일괄 처리', onclick: 'openBulkHub()', title: '총무·부장용 일괄 처리 — 반 배정·교사 반 지정·광야 이동' }] }
+    acts: [{ id: 'bulkhub', label: '🧰 일괄 처리', onclick: 'openBulkHub()', title: '총무·부장용 일괄 처리 — 반 배정·교사 반 지정·광야 이동' },
+           { id: 'quicklinks', domId: 'btn-quick-links', label: '⚙️ 링크 수정', onclick: 'openQuickLinksModal()', title: '인스타·네이버 카페·카카오톡 버튼의 연결 주소를 바꿉니다' }] }
 ];
 let adminGroup = 'attend';
 
@@ -10169,7 +10171,7 @@ function renderAdminGroupActions() {
     const b = document.createElement('button');
     b.type = 'button';
     b.className = 'subtab-action';
-    b.id = 'nav-act-' + act.id;
+    b.id = act.domId || ('nav-act-' + act.id);
     b.setAttribute('data-act', act.id);
     b.textContent = act.label;
     if (act.title) b.title = act.title;
@@ -25594,7 +25596,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-23 11:00';
+const APP_BUILD = '2026-12-23 11:20';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -34843,6 +34845,7 @@ function applySettingsHiddenTabs() {
   try { enforceVisibleCurrentTab(); } catch (e) { /* 무시 */ }
   try { renderCustomTabs(); } catch (e) { /* 무시 */ }
   try { applyAdminGroup(); } catch (e) { /* 무시 */ }
+  try { renderAttPastorComments(); } catch (e) { /* 무시 */ }
   try { syncMastheadHeight(); } catch (e) { /* 무시 */ }
   try { renderSettingsTabPanel(); } catch (e) { /* 무시 */ }
 }
@@ -36480,6 +36483,8 @@ function attChatUnreadCount(room) {
 function renderAttPastorComments() {
   const box = document.getElementById('att-pastor-comments');
   if (!box) return;
+  /* 💬 전체 교사 방 (대화 열기) 바 — [탭 등록·복원]에서 꺼 두면 숨긴다(자료는 그대로) */
+  if (isSettingsTabHidden('attchat')) { box.classList.add('hidden'); box.innerHTML = ''; return; }
   box.classList.remove('hidden');
   const rooms = attChatRooms();
   if (!rooms.some(function (r) { return r.id === attChatRoom; })) attChatRoom = rooms[0].id;
@@ -36685,6 +36690,8 @@ function linkEditValues() {
   if (!kakao) kakao = normalizeKakaoRoomUrl(KAKAO_ROOM_DEFAULT_URL);
   return { insta: insta, cafe: cafe, kakao: kakao };
 }
+/* 고등부와 같은 이름 — [⚙️ 관리·설정] 세부 탭 줄의 [⚙️ 링크 수정] 칩이 부른다. 중등부의 링크 수정 창(openLinkEditModal)을 그대로 연다 */
+function openQuickLinksModal() { openLinkEditModal(); }
 function openLinkEditModal() {
   const v = linkEditValues();
   try {
