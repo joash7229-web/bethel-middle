@@ -13,7 +13,7 @@ HTML = os.path.join(SITE, 'index.html')
 TOOLS = os.path.join(SITE, 'tools')
 SEED_JSON = os.path.join(TOOLS, 'seed-state.json')
 VERSION_JSON = os.path.join(SITE, 'version.json')
-APP_BUILD = '2026-12-23 11:20'
+APP_BUILD = '2026-12-23 11:35'
 
 CLASSES = [
     {"id": "cls_g3_1", "grade": "3학년", "code": "1반", "name": "1반", "teacher": "", "teacherPhone": ""},
@@ -80,6 +80,7 @@ LOAD_SAVED_OLD = """          polls: normalizePolls(parsed.polls),
           mediaGallery: normalizeMediaGallery(parsed.mediaGallery),
           instaProfile: normalizeInstaProfile(parsed.instaProfile),
           cafeUrl: normalizeCafeUrl(parsed.cafeUrl),
+          lifeUrl: normalizeLifeUrl(parsed.lifeUrl),
           prayerRequests: normalizePrayerRequests(parsed.prayerRequests),
           deletedEvents: deletedEvents,
           lastTeacherName: parsed.lastTeacherName || '',

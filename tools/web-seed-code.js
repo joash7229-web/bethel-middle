@@ -58,6 +58,7 @@ function buildSeedState(deletedEvents) {
     mediaGallery: normalizeMediaGallery(src.mediaGallery),
     instaProfile: normalizeInstaProfile(src.instaProfile),
     cafeUrl: normalizeCafeUrl(src.cafeUrl),
+    lifeUrl: normalizeLifeUrl(src.lifeUrl),
     prayerRequests: normalizePrayerRequests(src.prayerRequests),
     deletedEvents: deletedEvents,
     lastTeacherName: src.lastTeacherName || '',
@@ -98,6 +99,7 @@ function buildFactoryState(deletedEvents) {
     mediaGallery: [],
     instaProfile: '',
     cafeUrl: '',
+    lifeUrl: '',
     prayerRequests: [],
     deletedEvents: deletedEvents,
     lastTeacherName: '',
@@ -147,6 +149,7 @@ function mergeSeedInto(state, seed) {
   if (has(seed.mediaGallery) && !has(state.mediaGallery)) state.mediaGallery = normalizeMediaGallery(cloneJson(seed.mediaGallery));
   if (!String(state.instaProfile || '').trim() && String(seed.instaProfile || '').trim()) state.instaProfile = normalizeInstaProfile(seed.instaProfile);
   if (!String(state.cafeUrl || '').trim() && String(seed.cafeUrl || '').trim()) state.cafeUrl = normalizeCafeUrl(seed.cafeUrl);
+  if (!String(state.lifeUrl || '').trim() && String(seed.lifeUrl || '').trim()) state.lifeUrl = normalizeLifeUrl(seed.lifeUrl);
   if (has(seed.prayerRequests) && !has(state.prayerRequests)) state.prayerRequests = normalizePrayerRequests(cloneJson(seed.prayerRequests));
   /* 주일 출결 : 비어 있는 칸만 채운다( 누군가 체크한 것은 그대로 ) */
   Object.keys(seed.attendance || {}).forEach(function (date) {

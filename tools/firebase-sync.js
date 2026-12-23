@@ -361,6 +361,8 @@ var BethelSync = (function () {
     if (typeof src.insta !== 'string' && typeof normalizeInstaProfile === 'function') out.insta = normalizeInstaProfile(local.insta);
     if (typeof src.cafe !== 'string' && typeof normalizeCafeUrl === 'function') out.cafe = normalizeCafeUrl(local.cafe);
     if (typeof src.kakao !== 'string' && typeof normalizeKakaoRoomUrl === 'function') out.kakao = normalizeKakaoRoomUrl(local.kakao);
+    /* 📖 생명의 삶(QT) 주소 — 서버 settings 에 그 칸이 아직 없으면 이 폰 값을 그대로 둔다 (2026-12-23) */
+    if (typeof src.life !== 'string' && typeof normalizeLifeUrl === 'function') out.life = normalizeLifeUrl(local.life);
     return out;
   }
 
@@ -401,6 +403,7 @@ var BethelSync = (function () {
       mediaGallery: normalizeMediaGallery(remote.mediaGallery),
       instaProfile: normalizeInstaProfile(remote.instaProfile),
       cafeUrl: normalizeCafeUrl(remote.cafeUrl),
+      lifeUrl: (typeof normalizeLifeUrl === 'function') ? normalizeLifeUrl(remote.lifeUrl) : '',
       prayerRequests: normalizePrayerRequests(remote.prayerRequests),
       lastTeacherName: typeof remote.lastTeacherName === 'string' ? remote.lastTeacherName : '',
       security: normalizeSecurity(remote.security),

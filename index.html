@@ -2356,6 +2356,7 @@ body.large-font .nc-step b,body.large-font .school-chip{font-size:13px}
 .bs-unit{font-size:12.5px;font-weight:800;color:var(--muted);flex:0 0 auto}
 .bs-note{margin:6px 0 0;font-size:11px;font-weight:600;color:var(--muted);line-height:1.55;word-break:keep-all}
 .bs-main.bs-carry{border-left:1px dashed rgba(21,128,61,.35);padding-left:11px}
+.budget-set .label{line-height:1.35;word-break:keep-all}
 @media (max-width:560px){.bs-main.bs-carry{border-left:0;border-top:1px dashed rgba(21,128,61,.35);padding-left:0;padding-top:9px}}
 .ledger-cell.budget b{color:var(--green)}
 .ledger-cell.over b{color:var(--red)}
@@ -3477,7 +3478,9 @@ body.large-font .agrp-btn .agrp-ic{font-size:16px}
 .ledger-sum3 .lc-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:0 4px;line-height:1.2;min-width:0}
 .ledger-sum3 .ledger-cell span{font-size:10.5px;color:#6b5a36}
 .ledger-sum3 .lc-tag{font-style:normal;font-size:9.5px;font-weight:800;color:#8a7850;white-space:nowrap}
-.ledger-sum3 .ledger-cell b{font-size:clamp(12px,3.5vw,16.5px);color:#3d3222;line-height:1.25;white-space:nowrap;letter-spacing:-.3px}
+.ledger-sum3 .ledger-cell b{font-size:clamp(11.5px,3.4vw,16.5px);color:#3d3222;line-height:1.25;white-space:nowrap;letter-spacing:-.3px;max-width:100%}
+/* 큰 글씨 모드에서도 화면 폭에 맞춰 — 17px 고정이 360px 카드 안에서 넘치지 않게 (2026-12-23) */
+body.large-font .ledger-sum3 .ledger-cell b{font-size:clamp(12px,3.6vw,17px)}
 .ledger-sum3 .ledger-cell small{display:block;margin-top:1px;font-size:9.5px;font-weight:700;color:#8a7850;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* 보유 잔액이 0보다 작을 때 — 마이너스 대신 0원으로 보여 주고 이 한 줄로 알린다 */
 .ledger-sum3 .lb-balance-warn{grid-column:1 / -1;background:#fff3d6;border:1px solid #e6c67a;border-radius:8px;padding:3px 8px;font-size:11px;font-weight:800;color:#7a4e08;line-height:1.4;overflow-wrap:anywhere}
@@ -3505,8 +3508,11 @@ body.large-font .agrp-btn .agrp-ic{font-size:16px}
 .bs-note{margin:3px 0 0;font-size:10px;line-height:1.4}
 .bs-main.bs-carry{border-left:1px dashed rgba(21,128,61,.35);padding-left:9px}
 @media (max-width:560px){
-  .budget-set{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* 2026-12-23 — 13,000,000 같은 큰 금액이 잘리지 않게 휴대폰에서는 총예산·이월을 한 줄에 하나씩 세로로 놓는다 */
+  .budget-set{display:grid;grid-template-columns:minmax(0,1fr)}
   .bs-main{flex:1 1 auto;min-width:0}
+  .bs-row{flex-wrap:nowrap}
+  .budget-set .label{white-space:normal;word-break:keep-all;line-height:1.35}
 }
 .budget-plan-entry{flex-direction:row;align-items:center;gap:7px;margin-top:5px;padding:5px 8px;border-radius:10px}
 .bp-open-btn{width:auto;flex:0 0 auto;min-height:36px;font-size:12px;padding:4px 9px}
@@ -5372,14 +5378,18 @@ body.simple-mode .tabs-inner,body.admin-mode .tabs-inner{padding-left:9px !impor
    ========================================================================== */
 #teacher-life-bar-wrap{display:none;}
 body.simple-mode #teacher-life-bar-wrap{display:block;background:var(--head-bg);padding:6px 0 8px;}
-#teacher-life-bar{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:calc(100% - 18px);max-width:1162px;margin:0 auto;min-height:40px;padding:6px 12px;background:#f0fdf4;border:1.5px solid #86efac;border-radius:12px;color:#166534;font-size:14px;font-weight:700;letter-spacing:-.02em;line-height:1.25;text-decoration:none;box-shadow:inset 0 1px 0 rgba(255,255,255,.85);-webkit-tap-highlight-color:transparent;}
-#teacher-life-bar:active{transform:scale(.995);filter:brightness(.985);}
-#teacher-life-bar .tlb-ic{flex:0 0 auto;font-size:16px;line-height:1;}
+/* 2026-12-23 흥국 님 "생명의 삶이 잘 보이게" — 연한 민트 대신 선명한 에메랄드 그라데이션 · 흰 글씨 15px 굵게 · 오늘의 QT는 흰색 알약 */
+#teacher-life-bar{display:flex;align-items:center;gap:8px;box-sizing:border-box;width:calc(100% - 18px);max-width:1162px;margin:0 auto;min-height:44px;padding:7px 12px;background:linear-gradient(180deg,#059669 0%,#047857 100%);border:1.5px solid #065f46;border-radius:12px;color:#ffffff;font-size:15px;font-weight:900;letter-spacing:-.02em;line-height:1.25;text-decoration:none;box-shadow:0 2px 7px -2px rgba(4,120,87,.55),inset 0 1px 0 rgba(255,255,255,.22);text-shadow:0 1px 1px rgba(3,60,45,.35);-webkit-tap-highlight-color:transparent;}
+#teacher-life-bar:active{transform:scale(.995);filter:brightness(.94);}
+#teacher-life-bar .tlb-ic{flex:0 0 auto;font-size:18px;line-height:1;filter:drop-shadow(0 1px 1px rgba(3,60,45,.35));}
 #teacher-life-bar .tlb-main{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-#teacher-life-bar .tlb-go{flex:0 0 auto;font-size:12px;font-weight:800;color:#15803d;background:#dcfce7;border:1px solid #bbf7d0;border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.5;}
-body.large-font #teacher-life-bar{font-size:15.5px;min-height:44px;}
-body.large-font #teacher-life-bar .tlb-go{font-size:13.5px;padding:3px 11px;}
-@media (max-width:401px){#teacher-life-bar{font-size:13.5px;padding:6px 10px;gap:6px;}#teacher-life-bar .tlb-go{font-size:11.5px;padding:2px 8px;}}
+#teacher-life-bar .tlb-go{flex:0 0 auto;font-size:12.5px;font-weight:900;color:#065f46;background:#ffffff;border:1px solid #ffffff;border-radius:999px;padding:3px 11px;white-space:nowrap;line-height:1.45;box-shadow:0 1px 2px rgba(4,120,87,.35);text-shadow:none;}
+body.large-font #teacher-life-bar{font-size:16.5px;min-height:48px;}
+body.large-font #teacher-life-bar .tlb-go{font-size:14px;padding:3px 12px;}
+@media (max-width:401px){#teacher-life-bar{font-size:14.5px;padding:7px 10px;gap:6px;}#teacher-life-bar .tlb-go{font-size:12px;padding:3px 9px;}}
+/* 📸☕💬 한번에 보기 빠른 실행 — 인스타 · 네이버 카페 · 카카오톡 바로가기 (고등부와 같은 색 · 2026-12-23) */
+.pq-btn.ql-insta,.pq-btn.ql-cafe{background:#fff7ed;border:3px solid #ea580c;color:#7c2d12;font-weight:900}
+.pq-btn.ql-kakao{background:#fef9c3;border:3px solid #eab308;color:#3f2d00;font-weight:900}
 
 /* 교사모드 [⛪ 한번에 보기] — 생명의 삶은 4개 탭 바로 밑 슬림 바로 옮겼으므로 큰 카드는 숨김 */
 body.simple-mode #pq-life{display:none !important;}
@@ -5399,9 +5409,9 @@ body.admin-mode nav.tabs[data-agrp="overview"] .tabs-inner{grid-template-columns
 /* 오른쪽 카드는 왼쪽 [⛪ 한번에 보기] 탭과 같은 높이·같은 둥근 모양·같은 글씨 크기.
    왼쪽 탭은 이 앱의 `.tab` 정리 규칙(2px 테두리 · 10px 둥근 · 16px 900 글씨)을 쓰므로 그 값을 그대로 맞춘다.
    order:2 — 탭 순서 재배치(applyTabOrder)가 탭들을 뒤로 옮겨 이 링크가 앞에 놓이므로, 오른쪽 칸으로 보낸다. */
-body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{display:flex !important;order:2 !important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:54px;margin:0;padding:6px 3px;font-size:16px !important;font-weight:900 !important;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;text-align:center;color:#166534 !important;background:#f0fdf4;border:2px solid #86efac !important;border-radius:10px !important;box-shadow:0 1px 3px rgba(16,24,40,.08);text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer;}
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{display:flex !important;order:2 !important;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-width:0;min-height:54px;margin:0;padding:6px 3px;font-size:15px !important;font-weight:900 !important;line-height:1.15;letter-spacing:-.03em;white-space:nowrap;text-align:center;color:#ffffff !important;background:linear-gradient(180deg,#059669 0%,#047857 100%) !important;border:2px solid #065f46 !important;border-radius:10px !important;box-shadow:0 2px 6px -2px rgba(4,120,87,.55);text-shadow:0 1px 1px rgba(3,60,45,.35);text-decoration:none;-webkit-tap-highlight-color:transparent;cursor:pointer;}
 body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab .ic{font-size:20px !important;line-height:1.05;vertical-align:0;}
-body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab:active{transform:scale(.98);filter:brightness(.985);}
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab:active{transform:scale(.98);filter:brightness(.94);}
 body.admin-mode nav.tabs[data-agrp="overview"] .tabs-inner .tab.tab-active{transform:none !important;}
 body.large-font.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:62px;padding:7px 2px;}
 @media (max-width:380px){body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{padding:6px 2px;min-height:52px;letter-spacing:-.04em;}}
@@ -5509,8 +5519,8 @@ body.admin-mode .tabs[data-agrp="attend"] .tabs-inner #nav-tab-attendance.tab-ac
 body.admin-mode .tabs[data-agrp="attend"] .tabs-inner #nav-tab-visitation.tab-active,
 body.admin-mode .tabs[data-agrp="attend"] .tabs-inner #nav-tab-students.tab-active{color:#123a78 !important;background:linear-gradient(180deg,#e7f0ff,#cfe0fb) !important;border-color:#9dbcec !important}
 body.admin-mode nav.tabs[data-agrp="overview"] .tabs-inner{grid-template-columns:none !important;gap:6px !important}
-body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{flex-direction:row !important;min-height:36px !important;height:36px !important;padding:4px 9px !important;font-size:12px !important;border-radius:999px !important;gap:4px !important}
-body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab .ic{font-size:14px !important}
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{flex-direction:row !important;min-height:38px !important;height:38px !important;padding:4px 11px !important;font-size:14.5px !important;font-weight:900 !important;border-radius:999px !important;gap:5px !important;color:#ffffff !important;background:linear-gradient(180deg,#059669 0%,#047857 100%) !important;border-color:#065f46 !important;box-shadow:0 2px 6px -2px rgba(4,120,87,.5) !important}
+body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab .ic{font-size:16px !important}
 /* 큰 글씨 모드 — 큰 탭 46~50px · 세부 탭 칩 38~42px */
 body.large-font.simple-mode .tabs-inner .tab,
 body.large-font.simple-mode .tabs-inner #nav-tab-attendance,
@@ -5578,7 +5588,7 @@ html body.admin-mode .tabs-inner .tab .ic,
 html body.admin-mode #nav-tab-chat .ic{font-size:14px !important}
 html body.admin-mode .tabs-inner .tab .tab-badge{min-width:17px !important;height:17px !important;font-size:10.5px !important;line-height:17px !important;padding:0 4px !important}
 html body.admin-mode .tabs-inner .subtab-action{min-height:38px !important;height:38px !important;font-size:14px !important;font-weight:800 !important;padding:4px 10px !important;gap:4px !important;letter-spacing:-.035em !important}
-html body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:38px !important;height:38px !important;font-size:14px !important;padding:4px 10px !important}
+html body.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:38px !important;height:38px !important;font-size:15px !important;padding:4px 12px !important}
 html body.large-font.admin-mode .tabs-inner .tab,
 html body.large-font.admin-mode .tabs-inner .tab.tab-core,
 html body.large-font.admin-mode .tabs-inner .tab.tab-admin,
@@ -5586,7 +5596,7 @@ html body.large-font.admin-mode #nav-tab-chat,
 html body.large-font.admin-mode .tabs-inner .tab.tab-custom{min-height:40px !important;height:40px !important;font-size:15px !important;padding:4px 9px !important}
 html body.large-font.admin-mode .tabs-inner .tab .ic{font-size:15px !important}
 html body.large-font.admin-mode .tabs-inner .subtab-action{min-height:40px !important;height:40px !important;font-size:15px !important;padding:4px 10px !important}
-html body.large-font.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:40px !important;height:40px !important;font-size:15px !important}
+html body.large-font.admin-mode nav.tabs[data-agrp="overview"] #admin-life-tab{min-height:42px !important;height:42px !important;font-size:16px !important}
 /* ===== 2026-12-23 (모든 부서 동일 기준 · 흥국 님) — [🧩 탭 등록·복원] 칩 강조 + 🔐 관리자모드 지정 · 👀 비담임 교사 첫 화면 카드 ===== */
 html body.admin-mode .tabs-inner .tab#nav-tab-tabmanage{color:#ffffff !important;background:linear-gradient(180deg,#0e8578 0%,#075a50 100%) !important;border-color:#054a42 !important;font-weight:900 !important;letter-spacing:-.035em !important;box-shadow:0 2px 6px -2px rgba(5,74,66,.5) !important}
 html body.admin-mode .tabs-inner .tab#nav-tab-tabmanage .ic{font-size:14px !important}
@@ -6064,10 +6074,13 @@ body.large-font .nh-hidden-note{font-size:14px}
     <div class="pastor-sec" id="pastor-quick-sec">
       <div class="pastor-sec-head">
         <h3 class="pastor-sec-title">⚡ 교사 빠른 실행</h3>
-        <button type="button" class="btn btn-sm link-edit-btn" id="btn-link-edit-teacher" onclick="openLinkEditModal()" title="📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 연결 주소를 바꿉니다">⚙️ 링크 수정</button>
+        <button type="button" class="btn btn-sm link-edit-btn" id="btn-link-edit-teacher" onclick="openLinkEditModal()" title="📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 · 📖 생명의 삶(QT) 연결 주소를 바꿉니다">⚙️ 링크 수정</button>
         <span class="pastor-sec-sub">누르면 그 화면·창이 바로 열립니다.</span>
       </div>
       <div id="pastor-quick-actions" class="pastor-quick-grid" role="group" aria-label="교사 빠른 실행">
+        <a class="pq-btn ql-insta" id="pq-insta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="📸 인스타그램 — 새 창으로 엽니다"><span class="ic">📸</span><b>인스타</b></a>
+        <a class="pq-btn ql-cafe" id="pq-cafe" href="https://cafe.naver.com/" target="_blank" rel="noopener noreferrer" title="☕ 네이버 카페 — 새 창으로 엽니다"><span class="ic">☕</span><b>네이버 카페</b></a>
+        <a class="pq-btn ql-kakao" id="pq-kakao" href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" title="💬 카카오톡 오픈채팅 — 새 창으로 엽니다"><span class="ic">💬</span><b>카카오톡</b></a>
         <a class="pq-btn life" id="pq-life" href="https://share.google/Lq63RUwit9Qzhp1ST" target="_blank" rel="noopener noreferrer" title="생명의 삶(새나) — 오늘의 QT를 새 창으로 엽니다"><span class="ic">📖</span><b>생명의 삶(새나)</b><span class="life-go">오늘의 QT →</span></a>
         <button type="button" class="pq-btn primary" id="pq-attendance" onclick="switchTab('attendance')"><span class="ic">✅</span><b>출석 체크</b></button>
         <button type="button" class="pq-btn allvis" id="pq-all-visitation" onclick="openAllVisitationModal()" title="중등부 전체 학생의 심방 현황을 반별로 한눈에 보고 바로 심방 보고를 남깁니다"><span class="ic">🙏</span><b>중등부 전체 심방</b></button>
@@ -6094,10 +6107,13 @@ body.large-font .nh-hidden-note{font-size:14px}
     <div class="pastor-sec" id="pastor-admin-quick-sec">
       <div class="pastor-sec-head">
         <h3 class="pastor-sec-title">⚡ 관리자 빠른 실행</h3>
-        <button type="button" class="btn btn-sm link-edit-btn" id="btn-link-edit-pastor" onclick="openLinkEditModal()" title="📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 연결 주소를 바꿉니다">⚙️ 링크 수정</button>
+        <button type="button" class="btn btn-sm link-edit-btn" id="btn-link-edit-pastor" onclick="openLinkEditModal()" title="📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 · 📖 생명의 삶(QT) 연결 주소를 바꿉니다">⚙️ 링크 수정</button>
         <span class="pastor-sec-sub">누르면 그 화면·창이 바로 열립니다.</span>
       </div>
       <div id="pastor-admin-quick-actions" class="pastor-quick-grid" role="group" aria-label="관리자 빠른 실행">
+        <a class="pq-btn ql-insta" id="aq-insta" href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" title="📸 인스타그램 — 새 창으로 엽니다"><span class="ic">📸</span><b>인스타</b></a>
+        <a class="pq-btn ql-cafe" id="aq-cafe" href="https://cafe.naver.com/" target="_blank" rel="noopener noreferrer" title="☕ 네이버 카페 — 새 창으로 엽니다"><span class="ic">☕</span><b>네이버 카페</b></a>
+        <a class="pq-btn ql-kakao" id="aq-kakao" href="https://open.kakao.com/" target="_blank" rel="noopener noreferrer" title="💬 카카오톡 오픈채팅 — 새 창으로 엽니다"><span class="ic">💬</span><b>카카오톡</b></a>
         <button type="button" class="pq-btn primary" id="aq-attendance" onclick="switchTab('attendance')"><span class="ic">✅</span><b>출석 체크</b></button>
         <button type="button" class="pq-btn allvis" id="aq-all-visitation" onclick="openAllVisitationModal()" title="중등부 전체 학생의 심방 현황을 반별로 한눈에 보고 바로 심방 보고를 남깁니다"><span class="ic">🙏</span><b>중등부 전체 심방</b></button>
         <button type="button" class="pq-btn teal" id="aq-students" onclick="switchTab('students')"><span class="ic">🧑</span><b>학생 신상·심방</b></button>
@@ -7608,7 +7624,7 @@ body.large-font .nh-hidden-note{font-size:14px}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">초기 상태(3개 반 · 학생 0명)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:20</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:35</p>
       </div>
 
     </div>
@@ -7657,8 +7673,8 @@ body.large-font .nh-hidden-note{font-size:14px}
       </div>
 
       <div class="link-edit-strip">
-        <span class="link-edit-strip-txt">📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 연결 주소</span>
-        <button type="button" class="btn btn-primary link-edit-btn" id="btn-link-edit-settings" onclick="openLinkEditModal()" title="한번에 보기·교사방 바로가기의 인스타·카페·카카오톡 주소를 바꿉니다">⚙️ 링크 수정</button>
+        <span class="link-edit-strip-txt">📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 · 📖 생명의 삶(QT) 연결 주소</span>
+        <button type="button" class="btn btn-primary link-edit-btn" id="btn-link-edit-settings" onclick="openLinkEditModal()" title="한번에 보기·교사방 바로가기와 생명의 삶(QT)의 인스타·카페·카카오톡·생명의 삶 주소를 바꿉니다">⚙️ 링크 수정</button>
       </div>
       <div class="tm-guide">
         <span class="tm-guide-on">✅ 켜짐 = 화면에 보임</span>
@@ -7806,26 +7822,29 @@ body.large-font .nh-hidden-note{font-size:14px}
 
 
 
-<!-- ===== ⚙️ 링크 수정 (인스타 · 네이버 카페 · 카카오톡) ===== -->
+<!-- ===== ⚙️ 링크 수정 (인스타 · 네이버 카페 · 카카오톡 · 생명의 삶(QT)) ===== -->
 <div id="link-edit-modal" class="modal">
   <div class="modal-box narrow">
     <div class="modal-head">
       <div>
         <h3>⚙️ 링크 수정</h3>
-        <p>한번에 보기 · 교사방 바로가기에 쓰는 인스타 · 카페 · 카카오톡 주소입니다. 저장하면 모든 선생님 화면에 바로 반영됩니다.</p>
+        <p>한번에 보기 · 교사방 바로가기와 생명의 삶(QT)에 쓰는 인스타 · 카페 · 카카오톡 · 생명의 삶 주소입니다. 저장하면 모든 선생님 화면에 바로 반영됩니다.</p>
       </div>
       <button type="button" class="modal-close" onclick="closeLinkEditModal()" aria-label="닫기">✕</button>
     </div>
     <div class="modal-body">
       <label class="label" for="le-insta">📸 인스타그램 — @계정 또는 주소</label>
       <input type="text" id="le-insta" class="input" maxlength="120" autocomplete="off" placeholder="예: @bethel_middle 또는 https://www.instagram.com/bethel_middle/" />
-      <p class="label-note">비워 두면 기본 인스타 주소로 엽니다.</p>
+      <p class="label-note">비워 두면 인스타그램 첫 화면(instagram.com)으로 엽니다.</p>
       <label class="label" for="le-cafe">☕ 네이버 카페 주소</label>
       <input type="text" id="le-cafe" class="input" maxlength="200" autocomplete="off" placeholder="예: https://cafe.naver.com/카페이름" />
-      <p class="label-note">비워 두면 카페 주소 없이 둡니다.</p>
+      <p class="label-note">비워 두면 네이버 카페 첫 화면(cafe.naver.com)으로 엽니다.</p>
       <label class="label" for="le-kakao">💬 카카오톡 오픈채팅방 주소</label>
       <input type="text" id="le-kakao" class="input" maxlength="300" autocomplete="off" placeholder="예: https://open.kakao.com/o/xxxxxxx" />
-      <p class="label-note">open.kakao.com 초대 링크를 넣어 주세요. 비워 두면 카톡방 바로가기가 기본값으로 둡니다.</p>
+      <p class="label-note">open.kakao.com 초대 링크를 넣어 주세요. 비워 두면 카카오톡 오픈채팅 첫 화면(open.kakao.com)으로 엽니다.</p>
+      <label class="label" for="le-life">📖 생명의 삶(QT) 주소</label>
+      <input type="text" id="le-life" class="input" maxlength="400" autocomplete="off" placeholder="예: https://share.google/Lq63RUwit9Qzhp1ST" />
+      <p class="label-note">생명의 삶(새나) 버튼이 여는 오늘의 QT 주소입니다. https:// 주소만 저장되며, 비워 두면 기본 주소로 엽니다.</p>
     </div>
     <div class="modal-foot">
       <button type="button" class="btn btn-outline" onclick="closeLinkEditModal()">취소</button>
@@ -10118,7 +10137,7 @@ const ADMIN_GROUPS = [
   { id: 'ministry', label: '사역', ic: '📅', tabs: ['events', 'bulletins', 'duty', 'meetings', 'announcements'], acts: [] },
   { id: 'manage', label: '관리·설정', ic: '⚙️', tabs: ['teachers', 'export', 'tabmanage'],
     acts: [{ id: 'bulkhub', label: '🧰 일괄 처리', onclick: 'openBulkHub()', title: '총무·부장용 일괄 처리 — 반 배정·교사 반 지정·광야 이동' },
-           { id: 'quicklinks', domId: 'btn-quick-links', label: '⚙️ 링크 수정', onclick: 'openQuickLinksModal()', title: '인스타·네이버 카페·카카오톡 버튼의 연결 주소를 바꿉니다' }] }
+           { id: 'quicklinks', domId: 'btn-quick-links', label: '⚙️ 링크 수정', onclick: 'openQuickLinksModal()', title: '인스타·네이버 카페·카카오톡·생명의 삶(QT) 버튼의 연결 주소를 바꿉니다' }] }
 ];
 let adminGroup = 'attend';
 
@@ -10252,7 +10271,9 @@ function applyAdminGroup() {
       });
     }
     const actCount = g && g.acts ? g.acts.length : 0;
-    nav.classList.toggle('grp-single', !!(admin && g && visCount <= 1 && actCount === 0));
+    /* ⛪ 한눈에 묶음에는 [📖 생명의 삶(새나)] 바로가기(#admin-life-tab)가 함께 있으므로 2단 줄을 접지 않는다 (2026-12-23) */
+    const lifeExtra = (admin && g && g.id === 'overview' && document.getElementById('admin-life-tab')) ? 1 : 0;
+    nav.classList.toggle('grp-single', !!(admin && g && (visCount + lifeExtra) <= 1 && actCount === 0));
   }
   try { syncMastheadHeight(); } catch (e) { /* 무시 */ }
 }
@@ -10980,7 +11001,7 @@ function createInitialAnnouncements() {
 }
 
 /* ------------------------------ 상태 ------------------------------ */
-let appState = { deptName: DEFAULT_DEPT_NAME, hiddenTabs: [], classes: [], students: [], attendance: {}, visitations: [], teacherVisitations: [], events: [], announcements: [], notice: null, teachers: [], teacherAttendance: {}, meetings: [], offerings: [], evangelism: [], bulletins: [], ledger: [], duty: [], budgets: {}, budgetPlans: {}, carryovers: {}, reportNotes: {}, deletedEvents: [], classNotes: [], lastTeacherName: '', security: normalizeSecurity(null), mediaGallery: [], instaProfile: '', cafeUrl: '', prayerRequests: [] };
+let appState = { deptName: DEFAULT_DEPT_NAME, hiddenTabs: [], classes: [], students: [], attendance: {}, visitations: [], teacherVisitations: [], events: [], announcements: [], notice: null, teachers: [], teacherAttendance: {}, meetings: [], offerings: [], evangelism: [], bulletins: [], ledger: [], duty: [], budgets: {}, budgetPlans: {}, carryovers: {}, reportNotes: {}, deletedEvents: [], classNotes: [], lastTeacherName: '', security: normalizeSecurity(null), mediaGallery: [], instaProfile: '', cafeUrl: '', lifeUrl: '', prayerRequests: [] };
 let currentTab = 'attendance';
 let studentViewMode = 'grid';
 let currentEditingStudentId = null;
@@ -11219,6 +11240,7 @@ function buildSeedState(deletedEvents) {
     mediaGallery: normalizeMediaGallery(src.mediaGallery),
     instaProfile: normalizeInstaProfile(src.instaProfile),
     cafeUrl: normalizeCafeUrl(src.cafeUrl),
+    lifeUrl: normalizeLifeUrl(src.lifeUrl),
     prayerRequests: normalizePrayerRequests(src.prayerRequests),
     deletedEvents: deletedEvents,
     lastTeacherName: src.lastTeacherName || '',
@@ -11259,6 +11281,7 @@ function buildFactoryState(deletedEvents) {
     mediaGallery: [],
     instaProfile: '',
     cafeUrl: '',
+    lifeUrl: '',
     prayerRequests: [],
     deletedEvents: deletedEvents,
     lastTeacherName: '',
@@ -11308,6 +11331,7 @@ function mergeSeedInto(state, seed) {
   if (has(seed.mediaGallery) && !has(state.mediaGallery)) state.mediaGallery = normalizeMediaGallery(cloneJson(seed.mediaGallery));
   if (!String(state.instaProfile || '').trim() && String(seed.instaProfile || '').trim()) state.instaProfile = normalizeInstaProfile(seed.instaProfile);
   if (!String(state.cafeUrl || '').trim() && String(seed.cafeUrl || '').trim()) state.cafeUrl = normalizeCafeUrl(seed.cafeUrl);
+  if (!String(state.lifeUrl || '').trim() && String(seed.lifeUrl || '').trim()) state.lifeUrl = normalizeLifeUrl(seed.lifeUrl);
   if (has(seed.prayerRequests) && !has(state.prayerRequests)) state.prayerRequests = normalizePrayerRequests(cloneJson(seed.prayerRequests));
   /* 주일 출결 : 비어 있는 칸만 채운다( 누군가 체크한 것은 그대로 ) */
   Object.keys(seed.attendance || {}).forEach(function (date) {
@@ -11435,6 +11459,7 @@ function loadState() {
           mediaGallery: normalizeMediaGallery(parsed.mediaGallery),
           instaProfile: normalizeInstaProfile(parsed.instaProfile),
           cafeUrl: normalizeCafeUrl(parsed.cafeUrl),
+          lifeUrl: normalizeLifeUrl(parsed.lifeUrl),
           prayerRequests: normalizePrayerRequests(parsed.prayerRequests),
           deletedEvents: deletedEvents,
           lastTeacherName: parsed.lastTeacherName || '',
@@ -25596,7 +25621,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-23 11:20';
+const APP_BUILD = '2026-12-23 11:35';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 
@@ -26754,6 +26779,7 @@ function readLargeFont() {
 function applyLargeFont(on) {
   const yes = (on === undefined) ? readLargeFont() : !!on;
   if (document.body) document.body.classList.toggle('large-font', yes);
+  try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ }
   const btn = document.getElementById('btn-large-font');
   if (btn) {
     btn.textContent = yes ? '가 보통' : '가+ 큰 글씨';
@@ -27093,10 +27119,11 @@ function normalizeSettings(raw) {
     customTabs: normalizeSettingsCustomTabs(src.customTabs),
     /* 👀 비담임 교사 첫 화면 — 기본값 'overview'(⛪ 한번에 보기) */
     nonHomeroomHomeTab: normalizeNonHomeroomHomeTab(src.nonHomeroomHomeTab),
-    /* ⚙️ 링크 수정 — 한번에 보기·교사방 바로가기에 쓰는 인스타 · 카페 · 카카오톡 주소 */
+    /* ⚙️ 링크 수정 — 한번에 보기·교사방 바로가기·생명의 삶에 쓰는 인스타 · 카페 · 카카오톡 · 생명의 삶(QT) 주소 */
     insta: normalizeInstaProfile(src.insta),
     cafe: normalizeCafeUrl(src.cafe),
-    kakao: normalizeKakaoRoomUrl(src.kakao)
+    kakao: normalizeKakaoRoomUrl(src.kakao),
+    life: normalizeLifeUrl(src.life)
   };
 }
 function normalizeDeviceApprovalRecord(id, rec) {
@@ -27133,6 +27160,7 @@ function ensureStateExtras() {
   appState.mediaGallery = normalizeMediaGallery(appState.mediaGallery);
   appState.instaProfile = normalizeInstaProfile(appState.instaProfile);
   appState.cafeUrl = normalizeCafeUrl(appState.cafeUrl);
+  appState.lifeUrl = normalizeLifeUrl(appState.lifeUrl);
   appState.prayerRequests = normalizePrayerRequests(appState.prayerRequests);
   appState.classNotes = normalizeClassNotes(appState.classNotes);
 }
@@ -30911,6 +30939,40 @@ function removeLedgerReceipt(id) {
 }
 /* 회계 탭 위쪽의 총예산·이월 칸과 요약 카드만 다시 칠한다.
    예산 배분 창에서 총예산을 고칠 때 창을 다시 그리지 않고 이 부분만 갱신하려고 나눠 두었다. */
+/* 📏 회계 금액 글씨 맞춤 — 13,000,000원 같은 큰 금액이 카드·입력칸 밖으로 넘치지 않게
+   2026-12-23 흥국 님 사진(청구 후 남은 예산 카드 · 2027년 총예산 칸에서 잘림) 대응.
+   실제 그려진 너비를 재어 넘칠 때만 글씨를 0.5px씩 줄여 칸 안에 꼭 들어오게 한다.
+   (412·360px · 큰 글씨 모드 · 기기 글씨 확대에서도 안전) */
+function fitLedgerAmountTexts() {
+  /* 글 월 실제 너비 — <b> 같은 블록은 scrollWidth 가 글 넘침을 못 잡아서 Range 로 잰다 */
+  const textWidth = function (el) {
+    if (el.tagName === 'INPUT' || el.tagName === 'TEXTAREA') return el.scrollWidth;
+    try {
+      const r = document.createRange();
+      r.selectNodeContents(el);
+      return Math.ceil(r.getBoundingClientRect().width);
+    } catch (e) { return el.scrollWidth; }
+  };
+  const shrink = function (el, minPx) {
+    if (!el) return;
+    try { el.style.removeProperty('font-size'); } catch (e) { el.style.fontSize = ''; }
+    const cw = el.clientWidth;
+    if (cw <= 0) return;
+    let fs = parseFloat(window.getComputedStyle(el).fontSize) || 14;
+    let guard = 0;
+    while (textWidth(el) > cw + 0.5 && fs > minPx && guard < 80) {
+      fs = Math.round((fs - 0.5) * 10) / 10;
+      try { el.style.setProperty('font-size', fs + 'px', 'important'); } catch (e) { el.style.fontSize = fs + 'px'; }
+      guard++;
+    }
+  };
+  try {
+    Array.prototype.forEach.call(document.querySelectorAll('#ledger-summary .ledger-cell b'), function (el) { shrink(el, 9); });
+    Array.prototype.forEach.call(document.querySelectorAll('#budget-plan-modal .bp-tot b'), function (el) { shrink(el, 9); });
+    Array.prototype.forEach.call(document.querySelectorAll('#budget-plan-modal .bp-budget-input'), function (el) { shrink(el, 9); });
+    Array.prototype.forEach.call(document.querySelectorAll('#ledger-budget-amount, #ledger-carry-amount'), function (el) { shrink(el, 10); });
+  } catch (e) { /* 무시 */ }
+}
 function renderLedgerSummaryBox() {  const sumBox = document.getElementById('ledger-summary');
   const st = ledgerStats();
   const bud = budgetStats(ledgerSelectedYear());
@@ -30978,6 +31040,7 @@ function renderLedgerSummaryBox() {  const sumBox = document.getElementById('led
           '<div class="bb-track"><i style="width:' + Math.max(0, Math.min(100, bud.rate)) + '%"></i></div>' +
         '</div>'
       : '');
+  try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ }
   return st;
 }
 /* 입력칸 날짜 기본값 — 고른 연도가 올해면 오늘, 다른 해면 그 해의 같은 월·일(없는 날이면 1월 1일) */
@@ -31479,6 +31542,7 @@ function budgetPlanPaintDerived() {
   };
   setTotals(box);
   budgetPlanPaintEntry(sum);
+  try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ }
 }
 function budgetPlanEntrySummaryText(sum) {
   return '총예산 ' + wonText(sum.budget) + ' · 배정 합계 ' + wonText(sum.planTotal) +
@@ -31543,10 +31607,12 @@ function renderBudgetPlan() {
   box.innerHTML = head + addRow +
     (sum.items.length ? '<div class="bp-rows">' + rows + '</div>' :
       '<p class="bp-empty">아직 항목이 없습니다. 위 칸에 행사명(예: 여름수련회)과 예상 금액을 적고 [＋ 추가]를 누르면 총예산에 맞춰 남은 금액이 바로 계산됩니다.</p>');
+  try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ }
 }
 function openBudgetPlanModal() {
   renderBudgetPlan();
   openModal('budget-plan-modal');
+  try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ }
   const cat = document.getElementById('bp-add-cat');
   if (cat) { try { cat.focus({ preventScroll: true }); } catch (e) { try { cat.focus(); } catch (e2) {} } }
 }
@@ -36673,6 +36739,53 @@ function openKakaoRoomShortcut(){
    ⚙️ 링크 수정 — 📸 인스타 · ☕ 네이버 카페 · 💬 카카오톡 연결 주소
    값은 appState.settings.insta / cafe / kakao 에 저장하고 bethel_middle_state/settings 로 PATCH 한다.
    ========================================================================== */
+/* 📖 생명의 삶(QT) 주소 — 2026-12-23 흥국 님 "생명의 삶(QT) 주소를 '⚙️ 링크 수정'에서 바꿀 수 있게"
+   기본값 https://share.google/Lq63RUwit9Qzhp1ST · appState.lifeUrl + settings.life 에 저장·공유한다.
+   https:// 주소만 허용하고 javascript: · data: · vbscript: · file: 같은 위험 스킴은 막는다. */
+const LIFE_URL_DEFAULT = 'https://share.google/Lq63RUwit9Qzhp1ST';
+function normalizeLifeUrl(value) {
+  let u = String(value == null ? '' : value).trim().replace(/\s+/g, '').slice(0, 400);
+  if (!u) return '';
+  if (/^[a-z][a-z0-9+.\-]*:/i.test(u) && !/^https?:\/\//i.test(u)) return '';   /* javascript: · data: · vbscript: · file: 등 차단 */
+  if (!/^https?:\/\//i.test(u)) u = 'https://' + u.replace(/^\/+/, '');
+  if (!/^https:\/\/[^\s]+$/i.test(u)) return '';
+  return u;
+}
+function lifeUrlOf(raw) {
+  if (raw !== undefined) return normalizeLifeUrl(raw);
+  let s = '';
+  try { s = normalizeLifeUrl(settingsOf().life); } catch (e) { s = ''; }
+  return s || normalizeLifeUrl(appState && appState.lifeUrl) || LIFE_URL_DEFAULT;
+}
+function applyLifeLinks() {
+  const url = lifeUrlOf();
+  ['admin-life-tab', 'teacher-life-bar', 'btn-life-link', 'chat-link-life', 'pq-life', 'aq-life'].forEach(function (id) {
+    const el = document.getElementById(id);
+    if (el) el.setAttribute('href', url);
+  });
+}
+/* 📸☕💬 한번에 보기 빠른 실행 — 인스타 · 네이버 카페 · 카카오톡 버튼 링크.
+   settings.insta/cafe/kakao 값을 따르고, 비어 있으면 기본 홈(instagram.com · cafe.naver.com · open.kakao.com)으로 연다.
+   javascript: · data: · vbscript: · file: 같은 위험 스킴은 절대 열지 않는다. */
+function quickLinkHref(kind) {
+  const fallback = kind === 'insta' ? INSTA_WEB_BASE : (kind === 'cafe' ? CAFE_WEB_HOME : 'https://open.kakao.com/');
+  let href = '';
+  try {
+    if (kind === 'insta') href = instaOpenHref();
+    else if (kind === 'cafe') href = cafeOpenHref();
+    else if (kind === 'kakao') href = kakaoRoomUrl();
+  } catch (e) { href = ''; }
+  href = String(href || '').trim();
+  if (/^(javascript|data|vbscript|file):/i.test(href)) href = '';   /* 위험 스킴 차단 */
+  if (!href || !/^(https?:\/\/|intent:\/\/)/i.test(href)) href = fallback;
+  return href;
+}
+function applyQuickLinks() {
+  [['pq-insta', 'insta'], ['aq-insta', 'insta'], ['pq-cafe', 'cafe'], ['aq-cafe', 'cafe'], ['pq-kakao', 'kakao'], ['aq-kakao', 'kakao']].forEach(function (pair) {
+    const el = document.getElementById(pair[0]);
+    if (el) el.setAttribute('href', quickLinkHref(pair[1]));
+  });
+}
 function normalizeKakaoRoomUrl(value) {
   let u = String(value == null ? '' : value).replace(/\s+/g, '').trim().slice(0, 300);
   if (!u) return '';
@@ -36688,7 +36801,8 @@ function linkEditValues() {
   let kakao = normalizeKakaoRoomUrl(s.kakao);
   if (!kakao) { try { kakao = normalizeKakaoRoomUrl(localStorage.getItem(KAKAO_ROOM_KEY) || ''); } catch (e) { kakao = ''; } }
   if (!kakao) kakao = normalizeKakaoRoomUrl(KAKAO_ROOM_DEFAULT_URL);
-  return { insta: insta, cafe: cafe, kakao: kakao };
+  const life = lifeUrlOf();
+  return { insta: insta, cafe: cafe, kakao: kakao, life: life };
 }
 /* 고등부와 같은 이름 — [⚙️ 관리·설정] 세부 탭 줄의 [⚙️ 링크 수정] 칩이 부른다. 중등부의 링크 수정 창(openLinkEditModal)을 그대로 연다 */
 function openQuickLinksModal() { openLinkEditModal(); }
@@ -36698,6 +36812,7 @@ function openLinkEditModal() {
     document.getElementById('le-insta').value = v.insta || '';
     document.getElementById('le-cafe').value = v.cafe || '';
     document.getElementById('le-kakao').value = v.kakao || '';
+    document.getElementById('le-life').value = v.life || '';
   } catch (e) { /* 무시 */ }
   openModal('link-edit-modal');
   try { setTimeout(function () { const el = document.getElementById('le-insta'); if (el) el.focus(); }, 120); } catch (e) { /* 무시 */ }
@@ -36708,20 +36823,27 @@ function saveLinkEditModal() {
   const instaRaw = String((document.getElementById('le-insta') || {}).value || '').trim();
   const cafeRaw = String((document.getElementById('le-cafe') || {}).value || '').trim();
   const kakaoRaw = String((document.getElementById('le-kakao') || {}).value || '').trim();
+  const lifeRaw = String((document.getElementById('le-life') || {}).value || '').trim();
   const insta = normalizeInstaProfile(instaRaw);
   if (instaRaw && !instaHandleOf(insta)) { showToast('📸 인스타 계정 모양을 확인해 주세요. 예: @bethel_middle 또는 https://www.instagram.com/bethel_middle/', 'error'); return; }
   let cafe = '';
   if (cafeRaw) { cafe = cafeUrlOf(cafeRaw); if (!cafe) { showToast('☕ 카페 주소 모양을 확인해 주세요. 예: https://cafe.naver.com/카페이름', 'error'); return; } }
   let kakao = '';
   if (kakaoRaw) { kakao = normalizeKakaoRoomUrl(kakaoRaw); if (!kakao) { showToast('💬 카카오톡 주소를 확인해 주세요. 예: https://open.kakao.com/o/xxxxxxx', 'error'); return; } }
+  let life = '';
+  if (lifeRaw) { life = normalizeLifeUrl(lifeRaw); if (!life) { showToast('📖 생명의 삶(QT) 주소를 확인해 주세요. https:// 로 시작하는 주소만 저장할 수 있습니다.', 'error'); return; } }
   const st = settingsOf();
   st.insta = insta;
   st.cafe = cafe;
   st.kakao = kakao;
+  st.life = life;
   appState.instaProfile = insta;
   appState.cafeUrl = cafe;
+  appState.lifeUrl = life;
   try { if (kakao) localStorage.setItem(KAKAO_ROOM_KEY, kakao); else localStorage.removeItem(KAKAO_ROOM_KEY); } catch (e) { /* 무시 */ }
-  saveSettingsPatch({ insta: insta, cafe: cafe, kakao: kakao }, '⚙️ 링크 주소를 저장했습니다. 모든 선생님 화면에 바로 반영됩니다.');
+  saveSettingsPatch({ insta: insta, cafe: cafe, kakao: kakao, life: life }, '⚙️ 링크 주소를 저장했습니다. 모든 선생님 화면에 바로 반영됩니다.');
+  try { applyLifeLinks(); } catch (e) { /* 무시 */ }
+  try { applyQuickLinks(); } catch (e) { /* 무시 */ }
   closeLinkEditModal();
   try { renderMediaPane(); } catch (e) { /* 무시 */ }
   try { renderChatShortcuts(); } catch (e) { /* 무시 */ }
@@ -36734,9 +36856,13 @@ function applySettingsLinks() {
   const insta = normalizeInstaProfile(s.insta);
   const cafe = normalizeCafeUrl(s.cafe);
   const kakao = normalizeKakaoRoomUrl(s.kakao);
+  const life = normalizeLifeUrl(s.life);
   let changed = false;
   if (normalizeInstaProfile(appState.instaProfile) !== insta) { appState.instaProfile = insta; changed = true; }
   if (normalizeCafeUrl(appState.cafeUrl) !== cafe) { appState.cafeUrl = cafe; changed = true; }
+  if (normalizeLifeUrl(appState.lifeUrl) !== life) { appState.lifeUrl = life; changed = true; }
+  try { applyLifeLinks(); } catch (e) { /* 무시 */ }
+  try { applyQuickLinks(); } catch (e) { /* 무시 */ }
   try {
     const curK = localStorage.getItem(KAKAO_ROOM_KEY) || '';
     if (kakao) { if (curK !== kakao) { localStorage.setItem(KAKAO_ROOM_KEY, kakao); changed = true; } }
@@ -36757,7 +36883,7 @@ function renderChatShortcuts() {
   const cl = document.getElementById('chat-link-cafe-label');
   if (cl) cl.textContent = chatShortcutCafeLabel();
   const life = document.getElementById('chat-link-life');
-  if (life) life.setAttribute('href', 'https://share.google/Lq63RUwit9Qzhp1ST');
+  if (life) life.setAttribute('href', lifeUrlOf());
   /* ⛪ 교회 홈페이지 — 늘 https://www.bedel.or.kr/ 새 창 (2026-12-21 흥국 님 요청) */
   const home = document.getElementById('chat-link-home');
   if (home) home.setAttribute('href', 'https://www.bedel.or.kr/');
@@ -38202,13 +38328,14 @@ function startApp() {
   window.addEventListener('resize', updateWideLayout);
   window.addEventListener('resize', syncMastheadHeight);
   window.addEventListener('resize', layoutNoticeTicker);
+  window.addEventListener('resize', fitLedgerAmountTexts);
   if (window.requestAnimationFrame) window.requestAnimationFrame(layoutNoticeTicker);
   document.addEventListener('click', onDocumentClickForSearch);
   /* 머리말·탭 높이를 재어 본문이 가려지지 않을 기준을 잡아 둔다 */
   syncMastheadHeight();
   if (window.requestAnimationFrame) window.requestAnimationFrame(syncMastheadHeight);
   if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
-    document.fonts.ready.then(function () { syncMastheadHeight(); try { layoutNoticeTicker(); } catch (e) { /* 무시 */ } }).catch(function () { /* 무시 */ });
+    document.fonts.ready.then(function () { syncMastheadHeight(); try { layoutNoticeTicker(); } catch (e) { /* 무시 */ } try { fitLedgerAmountTexts(); } catch (e) { /* 무시 */ } }).catch(function () { /* 무시 */ });
   }
 
   /* 🔍 사진 크게 보기 — Esc 로 닫고, 동그란 사진에 초점을 두고 Enter·스페이스로도 연다 */
@@ -38593,6 +38720,8 @@ var BethelSync = (function () {
     if (typeof src.insta !== 'string' && typeof normalizeInstaProfile === 'function') out.insta = normalizeInstaProfile(local.insta);
     if (typeof src.cafe !== 'string' && typeof normalizeCafeUrl === 'function') out.cafe = normalizeCafeUrl(local.cafe);
     if (typeof src.kakao !== 'string' && typeof normalizeKakaoRoomUrl === 'function') out.kakao = normalizeKakaoRoomUrl(local.kakao);
+    /* 📖 생명의 삶(QT) 주소 — 서버 settings 에 그 칸이 아직 없으면 이 폰 값을 그대로 둔다 (2026-12-23) */
+    if (typeof src.life !== 'string' && typeof normalizeLifeUrl === 'function') out.life = normalizeLifeUrl(local.life);
     return out;
   }
 
@@ -38633,6 +38762,7 @@ var BethelSync = (function () {
       mediaGallery: normalizeMediaGallery(remote.mediaGallery),
       instaProfile: normalizeInstaProfile(remote.instaProfile),
       cafeUrl: normalizeCafeUrl(remote.cafeUrl),
+      lifeUrl: (typeof normalizeLifeUrl === 'function') ? normalizeLifeUrl(remote.lifeUrl) : '',
       prayerRequests: normalizePrayerRequests(remote.prayerRequests),
       lastTeacherName: typeof remote.lastTeacherName === 'string' ? remote.lastTeacherName : '',
       security: normalizeSecurity(remote.security),
