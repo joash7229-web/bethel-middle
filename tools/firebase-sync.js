@@ -344,6 +344,10 @@ var BethelSync = (function () {
     if (typeof src.restrictAdminMode !== 'boolean' && typeof local.restrictAdminMode === 'boolean') {
       out.restrictAdminMode = local.restrictAdminMode;
     }
+    /* 👀 비담임 교사 첫 화면 — 서버 settings 에 그 칸이 아직 없으면 이 폰 값을 그대로 둔다 (2026-12-23) */
+    if (typeof src.nonHomeroomHomeTab !== 'string' && typeof normalizeNonHomeroomHomeTab === 'function') {
+      out.nonHomeroomHomeTab = normalizeNonHomeroomHomeTab(local.nonHomeroomHomeTab);
+    }
     /* 🧩 탭 표시/숨김(삭제) — 서버 settings 값을 따른다. 빈 배열([])은 Firebase 가 지우므로
        서버 settings 에 이 칸이 없으면 '숨긴 탭 없음'으로 본다(초기화도 다른 기기에 반영).
        settings 자체가 아직 없는 서버(예전 저장값)일 때만 이 폰 값을 그대로 둔다. */
@@ -458,6 +462,7 @@ var BethelSync = (function () {
       else if (t === 'offerings') renderOfferingsView();
       else if (t === 'ledger') renderLedgerView();
       else if (t === 'duty') renderDutyView();
+      else if (t === 'tabmanage') { if (typeof renderSettingsTabPanel === 'function') renderSettingsTabPanel(); }
     } catch (e) { /* 한 화면이 실패해도 나머지는 그대로 */ }
     /* 📢 다른 선생님이 새 공지를 올렸으면 이 화면에도 바로 띄운다(확인한 기기는 건너뛴다) */
     try { if (typeof maybeShowNoticePopup === 'function') maybeShowNoticePopup(); } catch (e) { /* 무시 */ }
@@ -481,6 +486,8 @@ var BethelSync = (function () {
       applyingRemote = false;
     }
     renderAll();
+    /* 👀 비담임 교사 첫 화면 — 서버의 nonHomeroomHomeTab·hiddenTabs 값에 맞춰 아직 자동으로 연 탭에 있으면 한 번 더 맞춘다 */
+    try { if (typeof reevaluateTeacherInitialHomeTab === 'function') reevaluateTeacherInitialHomeTab(); } catch (e) { /* 무시 */ }
     /* 🔒🌐 서버가 명시적으로 켠 잠금(security.lock: true)·새 기기 승인(settings.requireDeviceApproval: true)을
        자료를 받아 온 직후 확인한다 — 기본값은 둘 다 꺼짐(2026-12-22). */
     try { if (typeof enforceRemoteAccess === 'function') enforceRemoteAccess(); } catch (e) { /* 무시 */ }

@@ -116,6 +116,7 @@
   "requireDeviceApproval": false,
   "restrictAdminMode": false,
   "hiddenTabs": [],
-  "customTabs": []
+  "customTabs": [],
+  "nonHomeroomHomeTab": "overview"
  }
 }

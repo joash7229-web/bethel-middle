@@ -13,7 +13,7 @@ HTML = os.path.join(SITE, 'index.html')
 TOOLS = os.path.join(SITE, 'tools')
 SEED_JSON = os.path.join(TOOLS, 'seed-state.json')
 VERSION_JSON = os.path.join(SITE, 'version.json')
-APP_BUILD = '2026-12-23 07:45'
+APP_BUILD = '2026-12-23 11:00'
 
 CLASSES = [
     {"id": "cls_g3_1", "grade": "3학년", "code": "1반", "name": "1반", "teacher": "", "teacherPhone": ""},
@@ -59,7 +59,7 @@ SEED = {
     "cafeUrl": "",
     "prayerRequests": [],
     "lastTeacherName": "",
-    "settings": {"requireDeviceApproval": False, "restrictAdminMode": False, "hiddenTabs": [], "customTabs": []},
+    "settings": {"requireDeviceApproval": False, "restrictAdminMode": False, "hiddenTabs": [], "customTabs": [], "nonHomeroomHomeTab": "overview"},
 }
 
 NOINDEX = ('<meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />\n'
