@@ -7624,7 +7624,7 @@ body.large-font .nh-hidden-note{font-size:14px}
         <div class="danger-zone">
           <button class="btn btn-soft-red btn-block" onclick="openResetConfirmModal()">초기 상태(3개 반 · 학생 0명)로 되돌리기</button>
         </div>
-        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:35</p>
+        <p class="hint" id="app-build-line" style="margin-top:10px;text-align:center;color:var(--faint)">이 앱 판 · 2026-12-23 11:50</p>
       </div>
 
     </div>
@@ -10020,9 +10020,8 @@ const SETTINGS_CUSTOM_WHERE_LABEL = { both: '교사+관리자', teacher: '교사
 
 /* ⬇ 작은 세부 탭 — 관리자모드 큰 묶음 바로 아래에 들여쓰기해 하나씩 숨김(삭제)/복원 */
 const SETTINGS_SUBTAB_ITEMS = {
-  overview: [
-    { key: 'pastor', ic: '⛪', name: '한번에 보기' }
-  ],
+  /* 2026-12-23 흥국 님 "두개 있네" → "빼" — [⛪ 한번에 보기]는 위쪽 교사모드 탭 쪽 스위치 하나만 두고,
+     관리자모드 큰 묶음 [한눈에] 아래의 중복 행은 표시하지 않는다. */
   attend: [
     { key: 'attendance', ic: '✅', name: '주일 출석', locked: true, lockedMsg: '📌 출석·심방·신상은 이 앱의 사용 목적이라 항상 보입니다.' },
     { key: 'visitation', ic: '🙏', name: '심방', locked: true, lockedMsg: '📌 출석·심방·신상은 이 앱의 사용 목적이라 항상 보입니다.' },
@@ -25621,7 +25620,7 @@ const BULLETIN_IMAGE_MAX = 1200;      /* 긴 변 기준 — 글자가 읽히는 
 const BULLETIN_IMAGE_QUALITY = 0.78;  /* JPEG 품질 */
 const BULLETIN_FILE_WARN_BYTES = 2 * 1024 * 1024;  /* 2MB 가 넘으면 한 번 물어본다 */
 /* 이 앱의 판(빌드) 표시 — 폰이 예전 화면을 기억하고 있을 때 어느 판인지 알아보는 데 쓴다 */
-const APP_BUILD = '2026-12-23 11:35';
+const APP_BUILD = '2026-12-23 11:50';
 const BULLETIN_STATE_SOFT_CHARS = 1800000;         /* 저장값 약 3.6MB — 슬슬 위험 */
 const BULLETIN_STATE_HARD_CHARS = 2300000;         /* 약 4.6MB — 저장 막음 */
 

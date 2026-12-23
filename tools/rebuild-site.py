@@ -13,7 +13,7 @@ HTML = os.path.join(SITE, 'index.html')
 TOOLS = os.path.join(SITE, 'tools')
 SEED_JSON = os.path.join(TOOLS, 'seed-state.json')
 VERSION_JSON = os.path.join(SITE, 'version.json')
-APP_BUILD = '2026-12-23 11:35'
+APP_BUILD = '2026-12-23 11:50'
 
 CLASSES = [
     {"id": "cls_g3_1", "grade": "3학년", "code": "1반", "name": "1반", "teacher": "", "teacherPhone": ""},
